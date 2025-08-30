@@ -1,0 +1,112 @@
+{
+	"info": {
+		"_postman_id": "dd84e8ba-545f-4349-8929-9427ebbddaaf",
+		"name": "grailed.com",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10132969"
+	},
+	"item": [
+		{
+			"name": "Get User by Username",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/vnd.api+json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://www.grailed.com/api/users/username/{{username}}",
+					"protocol": "https",
+					"host": [
+						"www",
+						"grailed",
+						"com"
+					],
+					"path": [
+						"api",
+						"users",
+						"username",
+						"{{username}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Product Page By User ID",
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "value",
+							"value": "{{algoliaApiKey}}",
+							"type": "string"
+						},
+						{
+							"key": "key",
+							"value": "x-algolia-api-key",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "*/*"
+					},
+					{
+						"key": "Accept-Language",
+						"value": "en-US,en;q=0.9"
+					},
+					{
+						"key": "Cache-Control",
+						"value": "no-cache"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive"
+					},
+					{
+						"key": "content-type",
+						"value": "application/x-www-form-urlencoded"
+					},
+					{
+						"key": "x-algolia-application-id",
+						"value": "{{algoliaApplicationId}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requests\": [\n        {\n            \"indexName\": \"Listing_by_listing_quality_production\",\n            \"params\": \"page={{page}}&filters=user.id%3A{{userId}}\"\n        }\n    ]\n}"
+				},
+				"url": {
+					"raw": "https://mnrwefss2q-dsn.algolia.net/1/indexes/*/queries",
+					"protocol": "https",
+					"host": [
+						"mnrwefss2q-dsn",
+						"algolia",
+						"net"
+					],
+					"path": [
+						"1",
+						"indexes",
+						"*",
+						"queries"
+					]
+				},
+				"description": "Generated from cURL: curl 'https://mnrwefss2q-dsn.algolia.net/1/indexes/*/queries?x-algolia-agent=Algolia%20for%20JavaScript%20(4.14.3)%3B%20Browser%3B%20JS%20Helper%20(3.22.5)%3B%20react%20(18.2.0)%3B%20react-instantsearch%20(6.39.1)' \\\n  -H 'Accept: */*' \\\n  -H 'Accept-Language: en-US,en;q=0.9' \\\n  -H 'Cache-Control: no-cache' \\\n  -H 'Connection: keep-alive' \\\n  -H 'Origin: https://www.grailed.com' \\\n  -H 'Pragma: no-cache' \\\n  -H 'Referer: https://www.grailed.com/' \\\n  -H 'Sec-Fetch-Dest: empty' \\\n  -H 'Sec-Fetch-Mode: cors' \\\n  -H 'Sec-Fetch-Site: cross-site' \\\n  -H 'User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36' \\\n  -H 'content-type: application/x-www-form-urlencoded' \\\n  -H 'sec-ch-ua: \"Not;A=Brand\";v=\"99\", \"Google Chrome\";v=\"139\", \"Chromium\";v=\"139\"' \\\n  -H 'sec-ch-ua-mobile: ?0' \\\n  -H 'sec-ch-ua-platform: \"macOS\"' \\\n  -H 'x-algolia-api-key: c89dbaddf15fe70e1941a109bf7c2a3d' \\\n  -H 'x-algolia-application-id: MNRWEFSS2Q' \\\n  --data-raw '{\"requests\":[{\"indexName\":\"Listing_by_listing_quality_production\",\"params\":\"analytics=true&clickAnalytics=true&enableABTest=true&enablePersonalization=false&facets=%5B%22badges%22%2C%22category_path%22%2C%22category_size%22%2C%22condition%22%2C%22department%22%2C%22designers.name%22%2C%22location%22%2C%22price_i%22%2C%22strata%22%5D&filters=user.id%3A12973&getRankingInfo=true&highlightPostTag=%3C%2Fais-highlight-0000000000%3E&highlightPreTag=%3Cais-highlight-0000000000%3E&hitsPerPage=40&maxValuesPerFacet=200&numericFilters=%5B%22price_i%3E%3D0%22%2C%22price_i%3C%3D1000000%22%5D&page=24&personalizationImpact=0&query=&userToken=e85ddda9-fded-4f6a-8586-c81f692d2bbe\"},{\"indexName\":\"Listing_by_listing_quality_production\",\"params\":\"analytics=false&clickAnalytics=false&enableABTest=true&enablePersonalization=false&facets=price_i&filters=user.id%3A12973&getRankingInfo=true&highlightPostTag=%3C%2Fais-highlight-0000000000%3E&highlightPreTag=%3Cais-highlight-0000000000%3E&hitsPerPage=0&maxValuesPerFacet=200&page=0&personalizationImpact=0&query=&userToken=e85ddda9-fded-4f6a-8586-c81f692d2bbe\"}]}'"
+			},
+			"response": []
+		}
+	]
+}
